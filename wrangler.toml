@@ -1,0 +1,5 @@
+# Cloudflare Pages settings. Put this file in your GitHub repository TOGETHER WITH nairanotion.zip and build.sh.
+name = "nairanotion"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
