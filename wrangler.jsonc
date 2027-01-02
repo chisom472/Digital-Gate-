@@ -1,0 +1,34 @@
+// Cloudflare Workers settings. Put this file in your GitHub repository TOGETHER WITH nairanotion.zip and build.sh.
+// Use ONLY ONE Wrangler file: delete wrangler.toml when you use this one.
+{
+  "name": "nairanotion",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Keeps the Secrets you add in the Cloudflare dashboard every time this file is deployed
+  "keep_vars": true,
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/control", "/control/"]
+  },
+
+  // Hourly class reminders (runs inside this Worker)
+  "triggers": { "crons": ["0 * * * *"] },
+
+  // Cloudflare Workers AI (free daily allowance) used by the Nairo assistant
+  "ai": { "binding": "AI" },
+
+  // Ordinary settings that are NOT secret.
+  // Add these in the Cloudflare dashboard as type "Secret" (never in this file):
+  // ADMIN_PASSWORD, JWT_SECRET, SUPABASE_SERVICE_KEY, PAYSTACK_SECRET_KEY, BREVO_API_KEY, GROQ_API_KEY
+  "vars": {
+    "ADMIN_EMAIL": "cyrilsgroup10@gmail.com",
+    "EMAIL_FROM": "Nairanotion <chisomcyril12@gmail.com>",
+    "SITE_URL": "https://nairanotion.naira.workers.dev",
+    "SUPABASE_URL": "https://bbhdicxlcmfoepcobohp.supabase.co"
+  }
+}
