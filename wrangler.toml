@@ -1,0 +1,19 @@
+# Cloudflare Workers settings. Put this file in your GitHub repository TOGETHER WITH nairanotion.zip and build.sh.
+name = "nairanotion"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/control", "/control/"]
+
+# Hourly class reminders (runs inside this Worker; no other service needed)
+[triggers]
+crons = ["0 * * * *"]
+
+# Cloudflare Workers AI (free daily allowance) used by the Nairo assistant
+[ai]
+binding = "AI"
